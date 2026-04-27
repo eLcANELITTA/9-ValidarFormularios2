@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <style type="text/css">
+        * { font-family:arial; box-sizing: border-box;}
+        #titulo { text-align: center; }
+        #aviso { color:red; text-align: center;}
+        #capaformulario {
+            height: auto ; background-color: grey;
+            border-radius: 15px; width:80%;margin:auto;
+            padding: 20px;
+        }
+        label { color:white; display: inline-block; width: 30%; }
+        input { width: 70%; height: 15px ; border: 1px solid white; border-radius: 4px; }
+    </style>
+    <script>
+        function validaFormulario() {
+            var aviso = document.getElementById("aviso");
+            aviso.innerHTML = ""; 
+            
+            var nombre = document.getElementById("nombre");
+            if (nombre.value.length == 0) {
+                aviso.innerHTML = "*El nombre no puede ser vacío*";
+                nombre.focus();
+                return false;
+            }
+            
+            var fecha = document.getElementById("fecha"); 
+            if (fecha.value.length == 0) {
+                aviso.innerHTML = "*Debe seleccionar una fecha*";
+                fecha.focus();
+                return false;
+            }
+            
+            var fecha_de_hoy = new Date(); 
+            var fecha_hoy_string = fecha_de_hoy.toISOString(); 
+            fecha_hoy_string = fecha_hoy_string.slice(0, 10);
+
+            if (fecha.value <= fecha_hoy_string) {
+                aviso.innerHTML = "*La fecha no puede ser anterior a la fecha de hoy*";
+                fecha.focus();
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <form action="procesa.php" onsubmit="return validaFormulario()">
+    <h1 id="titulo">Formulario de inscripción</h1>
+    <h6 id="aviso"></h6>
+    <div id="capaformulario">
+        <label for="nombre">Nombre</label><input type="text" name="nombre" id="nombre">
+        <br><br>
+        <label for="fecha">Fecha de Inscripcion</label><input type="date" name="fecha_inscripcion" id="fecha">
+        <div style="text-align: center; margin-top: 20px;">
+            <input type="submit" name="enviar" id="enviar" value="Enviar">
+        </div>
+    </div>
+    </form>
+</body>
+</html>
